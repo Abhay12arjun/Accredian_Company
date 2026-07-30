@@ -1,0 +1,39 @@
+/* Shared route layout: the fixed navigation never covers page content. */
+main { min-height: 100vh; padding-top: 82px; }
+.hero { margin-top: 0; }
+.page-section, .faq { width: min(1200px, 100%); margin: 0 auto; padding: 88px max(28px, 5vw); }
+.page-stack { gap: 32px; }
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.info-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 25px; box-shadow: 0 14px 30px rgba(20, 35, 31, .05); }
+.info-card h3, .content-card h3 { margin: 0; color: var(--ink); font-size: 20px; letter-spacing: -.4px; }
+.info-card p { margin: 9px 0 0; font-size: 14px; }
+.page-section .split-heading { margin-bottom: 10px; }
+.faq { padding-top: 88px; }
+.faq .content-card { margin-top: 8px; }
+
+/* App renders one route at a time; supporting sections should not be hidden. */
+main[class*="route-"] > section { display: block; }
+main[class*="route-"] > section.page-stack { display: flex; }
+main.route-home > .hero { display: grid; }
+main.route-how-it-works > .approach, main.route-testimonials > .testimonial, main.route-contact > .contact { display: grid; }
+
+@media (max-width: 1100px) {
+  main { padding-top: 70px; }
+  .hero { margin-top: 0; }
+  .page-section, .faq { padding: 68px 24px; }
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .page-section, .faq { padding: 56px 18px; }
+  .page-stack { gap: 22px; }
+  .card-grid, .stat-grid, .logo-wall { grid-template-columns: 1fr; }
+  .info-card, .content-card { padding: 22px; }
+  .contact, .testimonial { padding: 62px 18px; }
+  .approach-copy { padding: 52px 18px; }
+  .approach-image { min-height: 320px; }
+  .hero-actions { flex-wrap: wrap; }
+  .primary { justify-content: center; }
+  .logo-pill { padding: 20px; font-size: 15px; }
+  .stat-card { padding: 22px; }
+}
